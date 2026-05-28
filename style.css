@@ -1,180 +1,289 @@
+/* =========================================
+   SOUNDBOARD — Black & White / Poppins Theme
+   ========================================= */
+
+/* ---------- CSS Variables ---------- */
 :root {
-  --background-color: #ffffff;
-  --text-color: #000000;
-  --button-color: #ffffff;
-  --button-outline-color: #000000;
-  --button-text-color: #000000;
-  --header-button-flash-colour: #e9e9e9;
-  --flash-color: lightgreen;
-
+  --bg: #f5f5f5;
+  --bg-secondary: #ebebeb;
+  --surface: #ffffff;
+  --surface-2: #e0e0e0;
+  --border: #c8c8c8;
+  --text: #111111;
+  --text-muted: #555555;
+  --btn-bg: #ffffff;
+  --btn-border: #b0b0b0;
+  --btn-hover-bg: #111111;
+  --btn-hover-text: #ffffff;
+  --btn-active-bg: #333333;
+  --btn-active-text: #ffffff;
+  --toggle-track: #cccccc;
+  --toggle-thumb: #111111;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.18);
+  --heading-color: #111111;
+  --category-color: #333333;
+  --transition: 0.2s ease;
 }
 
+/* ---------- Dark Mode ---------- */
 body.dark-mode {
-  --background-color: #090909;
-  --text-color: #ffffff;
-  --button-color: #1b1b1b;
-  --button-outline-color: #737373;
-  --button-text-color: #ffffff;
-  --flash-color: #595959;
+  --bg: #0a0a0a;
+  --bg-secondary: #141414;
+  --surface: #1a1a1a;
+  --surface-2: #242424;
+  --border: #333333;
+  --text: #f0f0f0;
+  --text-muted: #999999;
+  --btn-bg: #1e1e1e;
+  --btn-border: #404040;
+  --btn-hover-bg: #f0f0f0;
+  --btn-hover-text: #0a0a0a;
+  --btn-active-bg: #cccccc;
+  --btn-active-text: #111111;
+  --toggle-track: #444444;
+  --toggle-thumb: #f0f0f0;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.50);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.70);
+  --heading-color: #f0f0f0;
+  --category-color: #cccccc;
 }
 
-
-body {
-  font-family: Arial, sans-serif;
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  text-align: center;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color var(--transition), color var(--transition);
+  padding: 24px 20px 60px;
+}
+
+/* ---------- Heading ---------- */
 h1 {
-  margin: 70px 0 30px;
-
-  font-size: 24px;
-}
-
-h2 {
-  margin: 30px 0;
-
-  font-size: 20px;
-}
-
-
-.soundboard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0 auto;
-  padding: 20px 20px 30px;
-}
-
-.category-container {
-  display: grid;
-  grid-gap: 10px;
-
-  margin-bottom: 65px;
-  justify-content: center;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-
-}
-
-
-.sound-button {
-  background-color: var(--button-color);
-  border: 2px solid var(--button-outline-color);
-
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-  color: var(--button-text-color);
-  text-decoration: none;
-
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-  display: flex;
-  align-items: center;
-
-  justify-content: center;
-
-  width: 100%;
-
-  height: auto;
-  max-width: 150px;
-
-  min-height: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--heading-color);
   text-align: center;
+  margin: 20px 0 32px;
+  transition: color var(--transition);
 }
 
-
-.category-container {
-  align-items: stretch;
-
-}
-
-.sound-button {
-  height: 100%;
-
-  min-height: 56px;
-
-}
-
-
-.sound-button:hover {
-  transform: scale(1.05);
-
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
-
-}
-
-.sound-button:active {
-  transform: scale(0.95);
-
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-
-}
-
-.sound-button.flash {
-  background-color: var(--flash-color);
-  transition: background-color 0.3s ease;
-}
-
+/* ---------- Theme Toggle ---------- */
 .theme-toggle {
-  margin-top: 20px;
-  margin-bottom: 50px;
-
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
-}
-
-.theme-toggle input[type="checkbox"] {
-  display: none;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  transition: color var(--transition);
 }
 
 .theme-toggle label {
   cursor: pointer;
   user-select: none;
+  transition: color var(--transition);
 }
 
-
-@media (max-width: 768px) {
-  .category-container {
-    grid-template-columns: repeat(3, 1fr);
-
-    padding: 0 5px;
-
-  }
-
-  .sound-button {
-    max-width: none;
-
-    width: 100%;
-
-  }
+.theme-toggle label:hover {
+  color: var(--text);
 }
 
+/* Custom checkbox toggle */
+#themeSwitch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 24px;
+  background: var(--toggle-track);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background var(--transition);
+  flex-shrink: 0;
+  outline: none;
+  border: 2px solid var(--border);
+}
 
-@media (min-width: 769px) {
-  .category-container {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+#themeSwitch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--toggle-thumb);
+  border-radius: 50%;
+  transition: transform var(--transition), background var(--transition);
+}
 
-    padding: 0 50px;
+#themeSwitch:checked {
+  background: var(--surface-2);
+}
 
-    justify-items: center;
+#themeSwitch:checked::after {
+  transform: translateX(20px);
+}
 
-    grid-gap: 20px;
+/* ---------- Category Headers ---------- */
+.category-header,
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 36px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  transition: color var(--transition), border-color var(--transition);
+  width: 100%;
+}
 
+/* ---------- Grid Container ---------- */
+/* Flexbox + wrap so h2 category headers span full width
+   and buttons fill the remaining space per row            */
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+/* h2 category headers injected by JS must span the full row */
+.grid-container h2 {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+/* ---------- Sound Buttons ---------- */
+.grid-container button {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1.5px solid var(--btn-border);
+  border-radius: 8px;
+  padding: 14px 10px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+  box-shadow: var(--shadow);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform 0.1s ease;
+  word-break: break-word;
+  /* Fixed width matching original ~150px columns */
+  flex: 0 0 calc(16.666% - 9px);
+  min-width: 130px;
+}
+
+.grid-container button:hover {
+  background: var(--btn-hover-bg);
+  color: var(--btn-hover-text);
+  border-color: var(--btn-hover-bg);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.grid-container button:active {
+  transform: translateY(0px) scale(0.97);
+  box-shadow: var(--shadow);
+}
+
+/* Playing state — when JS adds this class */
+.grid-container button.playing {
+  background: var(--btn-active-bg);
+  color: var(--btn-active-text);
+  border-color: var(--btn-active-bg);
+}
+
+/* ---------- Dropdown (mobile nav) ---------- */
+select,
+.dropdown {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  width: 100%;
+  max-width: 320px;
+  display: block;
+  margin: 0 auto 24px;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23888' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+select:focus,
+.dropdown:focus {
+  border-color: var(--text-muted);
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.15);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
   }
 
-  .sound-button {
-    width: 100%;
+  .grid-container button {
+    padding: 12px 8px;
+    font-size: 0.72rem;
+  }
 
-    height: auto;
-
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
   }
 }
